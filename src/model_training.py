@@ -21,7 +21,29 @@ from typing import Tuple, Dict, Any, Optional
 import logging
 import matplotlib.pyplot as plt
 import seaborn as sns
+"""模型训练工具。"""
+"""模型训练工具。"""
+from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier
 
+def train_model(X_train, y_train, model_type='random_forest'):
+    """训练机器学习模型。"""
+    if model_type == 'gradient_boosting':
+        # 使用梯度提升树，提升性能
+        model = GradientBoostingClassifier(
+            n_estimators=200,
+            learning_rate=0.1,
+            max_depth=5,
+            random_state=42
+        )
+    else:
+        # 默认使用随机森林
+        model = RandomForestClassifier(
+            n_estimators=100,
+            max_depth=10,
+            random_state=42
+        )
+    model.fit(X_train, y_train)
+    return model
 # Configure logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
